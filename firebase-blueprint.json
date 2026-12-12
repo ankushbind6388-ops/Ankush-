@@ -1,0 +1,267 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated customer profile with contact and delivery details",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "defaultAddress": { "type": "string", "maxLength": 400 },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized administrator registry entry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Menu category definition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "sortOrder", "isActive", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Cafe and restaurant menu item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 4, "maxLength": 400 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "priceInr": { "type": "number" },
+        "isVeg": { "type": "boolean" },
+        "isAvailable": { "type": "boolean" },
+        "isBestseller": { "type": "boolean" },
+        "isNew": { "type": "boolean" },
+        "isSampleDemo": { "type": "boolean" },
+        "imageUrl": { "type": "string", "maxLength": 1200 },
+        "prepMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "description", "category", "priceInr", "isVeg", "isAvailable", "isBestseller", "isNew", "isSampleDemo", "imageUrl", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer online or pickup food order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderNumber": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "customerEmail": { "type": "string", "maxLength": 160 },
+        "orderType": { "type": "string", "enum": ["delivery", "pickup"] },
+        "deliveryAddress": { "type": "string", "maxLength": 400 },
+        "specialInstructions": { "type": "string", "maxLength": 300 },
+        "items": { "type": "array" },
+        "subtotalInr": { "type": "number" },
+        "discountInr": { "type": "number" },
+        "deliveryChargeInr": { "type": "number" },
+        "totalInr": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 32 },
+        "paymentMethod": { "type": "string", "enum": ["cod", "online"] },
+        "paymentStatus": { "type": "string", "enum": ["pending_cod", "pending_verification", "verified", "failed"] },
+        "paymentOrderId": { "type": "string", "maxLength": 120 },
+        "paymentTransactionId": { "type": "string", "maxLength": 120 },
+        "orderStatus": { "type": "string", "enum": ["placed", "confirmed", "preparing", "ready", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "orderNumber", "userId", "customerName", "customerPhone", "orderType", "items", "subtotalInr", "discountInr", "deliveryChargeInr", "totalInr", "paymentMethod", "paymentStatus", "orderStatus", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Table reservation request",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingCode": { "type": "string", "minLength": 4, "maxLength": 32 },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "customerEmail": { "type": "string", "format": "email", "maxLength": 160 },
+        "bookingDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "bookingTime": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "slotKey": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "guestCount": { "type": "number" },
+        "specialRequests": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "bookingCode", "userId", "customerName", "customerPhone", "customerEmail", "bookingDate", "bookingTime", "slotKey", "guestCount", "status", "createdAt", "updatedAt"]
+    },
+    "BookingSlot": {
+      "title": "BookingSlot",
+      "description": "Aggregated reservation occupancy count for conflict prevention",
+      "type": "object",
+      "properties": {
+        "slotKey": { "type": "string", "minLength": 5, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "bookingTime": { "type": "string", "minLength": 3, "maxLength": 20 },
+        "reservedCount": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slotKey", "bookingDate", "bookingTime", "reservedCount", "updatedAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 32, "pattern": "^[A-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 240 },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "discountValue": { "type": "number" },
+        "minOrderInr": { "type": "number" },
+        "maxDiscountInr": { "type": "number" },
+        "expiryDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$", "maxLength": 10 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "title", "discountType", "discountValue", "minOrderInr", "maxDiscountInr", "expiryDate", "isActive", "updatedAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer review moderated by admin before publication",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "customerName", "rating", "comment", "status", "createdAt", "updatedAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Customer inquiry submitted via the Contact page",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["new", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "subject", "message", "status", "createdAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Curated gallery photography entry",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "enum": ["Cafe Interior", "Coffee & Beverages", "Kitchen & Plates", "Desserts"] },
+        "caption": { "type": "string", "maxLength": 200 },
+        "imageUrl": { "type": "string", "maxLength": 1200 },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "category", "imageUrl", "sortOrder", "createdAt"]
+    },
+    "Settings": {
+      "title": "Settings",
+      "description": "Cafe operational settings and public storefront configuration",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 240 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "email": { "type": "string", "maxLength": 160 },
+        "whatsappNumber": { "type": "string", "maxLength": 24 },
+        "openingHours": { "type": "string", "maxLength": 240 },
+        "deliveryChargeInr": { "type": "number" },
+        "freeDeliveryThresholdInr": { "type": "number" },
+        "maxTablesPerSlot": { "type": "number" },
+        "promoBannerText": { "type": "string", "maxLength": 160 },
+        "promoBannerActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessName", "address", "phone", "email", "whatsappNumber", "openingHours", "deliveryChargeInr", "freeDeliveryThresholdInr", "maxTablesPerSlot", "promoBannerActive", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private customer profile documents keyed by Firebase Auth UID"
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role documents keyed by Firebase Auth UID"
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Public menu category definitions managed by admins"
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public cafe menu items managed by admins"
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer orders readable by owner or admin"
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Private table reservations readable by owner or admin"
+    },
+    "/bookingSlots/{slotKey}": {
+      "schema": { "$ref": "#/entities/BookingSlot" },
+      "description": "Non-PII slot occupancy counters for reservation conflict checks"
+    },
+    "/coupons/{couponCode}": {
+      "schema": { "$ref": "#/entities/Coupon" },
+      "description": "Promotional discount coupons managed by admins"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/Review" },
+      "description": "Customer reviews requiring admin approval before public listing"
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Private contact inquiries readable only by admins"
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Public gallery entries managed by admins"
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/Settings" },
+      "description": "Public cafe business settings managed by admins"
+    }
+  }
+}

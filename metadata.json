@@ -1,0 +1,6 @@
+{
+  "name": "Ankush Bind Cafe",
+  "description": "Luxury specialty coffee house and artisan restaurant in Jodhipur, Chhanbey, Mirzapur. Order online, reserve tables, and explore our curated menu.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
